@@ -1,0 +1,512 @@
+{
+  "config": {
+    "env_id": "CartPole-v1",
+    "num_episodes": 20,
+    "seed": 42,
+    "max_steps_per_episode": null,
+    "render_mode": null
+  },
+  "state_names": [
+    "x",
+    "v",
+    "theta",
+    "omega"
+  ],
+  "aggregate": {
+    "num_episodes": 20,
+    "total_transitions": 190,
+    "mean_steps": 9.5,
+    "std_steps": 0.6708203932499369,
+    "min_steps": 8,
+    "max_steps": 10,
+    "mean_reward": 9.5,
+    "std_reward": 0.6708203932499369,
+    "terminated_episodes": 20,
+    "truncated_episodes": 0
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 42,
+      "num_steps": 8,
+      "total_reward": 8.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.02739560417830944,
+        -0.006112155970185995,
+        0.03585979342460632,
+        0.019736802205443382
+      ],
+      "final_state": [
+        -0.08320910483598709,
+        -1.573570966720581,
+        0.21172484755516052,
+        2.548818588256836
+      ],
+      "initial_angle_rad": 0.03585979342460632,
+      "initial_angle_deg": 2.0546148174409233,
+      "final_angle_rad": 0.21172484755516052,
+      "final_angle_deg": 12.130940182961444
+    },
+    {
+      "episode": 1,
+      "seed": 43,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.015229926444590092,
+        -0.04562246799468994,
+        -0.047997042536735535,
+        0.0339212566614151
+      ],
+      "final_state": [
+        -0.16919343173503876,
+        -1.9971039295196533,
+        0.21615882217884064,
+        3.0192625522613525
+      ],
+      "initial_angle_rad": -0.047997042536735535,
+      "initial_angle_deg": -2.750027966464833,
+      "final_angle_rad": 0.21615882217884064,
+      "final_angle_deg": 12.384988215366421
+    },
+    {
+      "episode": 2,
+      "seed": 44,
+      "num_steps": 9,
+      "total_reward": 9.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        -0.037743449211120605,
+        -0.0241886917501688,
+        -0.009422927163541317,
+        0.04691839590668678
+      ],
+      "final_state": [
+        -0.18267540633678436,
+        -1.783856749534607,
+        0.21254554390907288,
+        2.8080737590789795
+      ],
+      "initial_angle_rad": -0.009422927163541317,
+      "initial_angle_deg": -0.5398939571300975,
+      "final_angle_rad": 0.21254554390907288,
+      "final_angle_deg": 12.177962620302397
+    },
+    {
+      "episode": 3,
+      "seed": 45,
+      "num_steps": 9,
+      "total_reward": 9.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.007313065696507692,
+        0.002849114593118429,
+        0.026365023106336594,
+        0.03116927668452263
+      ],
+      "final_state": [
+        -0.13307206332683563,
+        -1.7599667310714722,
+        0.253315269947052,
+        2.8867249488830566
+      ],
+      "initial_angle_rad": 0.026365023106336594,
+      "initial_angle_deg": 1.5106045507579822,
+      "final_angle_rad": 0.253315269947052,
+      "final_angle_deg": 14.51389585418322
+    },
+    {
+      "episode": 4,
+      "seed": 46,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.04056042805314064,
+        -0.042277321219444275,
+        -0.022743023931980133,
+        0.012185048311948776
+      ],
+      "final_state": [
+        -0.1434944123029709,
+        -1.9963536262512207,
+        0.24413380026817322,
+        3.0725624561309814
+      ],
+      "initial_angle_rad": -0.022743023931980133,
+      "initial_angle_deg": -1.3030792846674883,
+      "final_angle_rad": 0.24413380026817322,
+      "final_angle_deg": 13.987836391856131
+    },
+    {
+      "episode": 5,
+      "seed": 47,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.024180199950933456,
+        0.025366881862282753,
+        -0.003481946187093854,
+        -0.039627496153116226
+      ],
+      "final_state": [
+        -0.14654815196990967,
+        -1.930424451828003,
+        0.25779440999031067,
+        3.0677220821380615
+      ],
+      "initial_angle_rad": -0.003481946187093854,
+      "initial_angle_deg": -0.19950082101214714,
+      "final_angle_rad": 0.25779440999031067,
+      "final_angle_deg": 14.770531674509987
+    },
+    {
+      "episode": 6,
+      "seed": 48,
+      "num_steps": 9,
+      "total_reward": 9.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        -0.011230012401938438,
+        0.009577348828315735,
+        0.0013800545129925013,
+        0.01944919116795063
+      ],
+      "final_state": [
+        -0.15017645061016083,
+        -1.751008152961731,
+        0.22057226300239563,
+        2.8050568103790283
+      ],
+      "initial_angle_rad": 0.0013800545129925013,
+      "initial_angle_deg": 0.07907129909245256,
+      "final_angle_rad": 0.22057226300239563,
+      "final_angle_deg": 12.637859747686866
+    },
+    {
+      "episode": 7,
+      "seed": 49,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        -0.013714580796658993,
+        0.0093217259272933,
+        -0.010804979130625725,
+        0.012369928881525993
+      ],
+      "final_state": [
+        -0.18759052455425262,
+        -1.945934772491455,
+        0.2595323324203491,
+        3.109955310821533
+      ],
+      "initial_angle_rad": -0.010804979130625725,
+      "initial_angle_deg": -0.6190797019117874,
+      "final_angle_rad": 0.2595323324203491,
+      "final_angle_deg": 14.87010729487231
+    },
+    {
+      "episode": 8,
+      "seed": 50,
+      "num_steps": 9,
+      "total_reward": 9.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.028742268681526184,
+        0.03336693346500397,
+        0.004790445789694786,
+        0.047344908118247986
+      ],
+      "final_state": [
+        -0.10596246272325516,
+        -1.7276279926300049,
+        0.23004582524299622,
+        2.847871780395508
+      ],
+      "initial_angle_rad": 0.004790445789694786,
+      "initial_angle_deg": 0.274472325735726,
+      "final_angle_rad": 0.23004582524299622,
+      "final_angle_deg": 13.18065488102778
+    },
+    {
+      "episode": 9,
+      "seed": 51,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.04424411803483963,
+        -0.01928616315126419,
+        -0.024509336799383163,
+        -0.027738148346543312
+      ],
+      "final_state": [
+        -0.13517113029956818,
+        -1.9730021953582764,
+        0.23329044878482819,
+        3.016957998275757
+      ],
+      "initial_angle_rad": -0.024509336799383163,
+      "initial_angle_deg": -1.4042815572693326,
+      "final_angle_rad": 0.23329044878482819,
+      "final_angle_deg": 13.36655811608354
+    },
+    {
+      "episode": 10,
+      "seed": 52,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.011576295830309391,
+        0.007422629743814468,
+        0.0019543578382581472,
+        -0.04936104640364647
+      ],
+      "final_state": [
+        -0.1627989411354065,
+        -1.948856234550476,
+        0.26268070936203003,
+        3.0722689628601074
+      ],
+      "initial_angle_rad": 0.0019543578382581472,
+      "initial_angle_deg": 0.11197645579050301,
+      "final_angle_rad": 0.26268070936203003,
+      "final_angle_deg": 15.050496005946933
+    },
+    {
+      "episode": 11,
+      "seed": 53,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        -0.04888730123639107,
+        0.021891064941883087,
+        -0.016887281090021133,
+        0.043308865278959274
+      ],
+      "final_state": [
+        -0.22019252181053162,
+        -1.9328800439834595,
+        0.2583449184894562,
+        3.1297168731689453
+      ],
+      "initial_angle_rad": -0.016887281090021133,
+      "initial_angle_deg": -0.9675699339092954,
+      "final_angle_rad": 0.2583449184894562,
+      "final_angle_deg": 14.802073488097106
+    },
+    {
+      "episode": 12,
+      "seed": 54,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        -0.02775484509766102,
+        0.001857997034676373,
+        -0.04203460365533829,
+        0.0077439709566533566
+      ],
+      "final_state": [
+        -0.20274293422698975,
+        -1.9501409530639648,
+        0.21825827658176422,
+        3.0055439472198486
+      ],
+      "initial_angle_rad": -0.04203460365533829,
+      "initial_angle_deg": -2.408405382956067,
+      "final_angle_rad": 0.21825827658176422,
+      "final_angle_deg": 12.505278091934102
+    },
+    {
+      "episode": 13,
+      "seed": 55,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.03322521969676018,
+        0.0370645597577095,
+        -0.028163809329271317,
+        -0.026990285143256187
+      ],
+      "final_state": [
+        -0.13487555086612701,
+        -1.9162659645080566,
+        0.22873446345329285,
+        3.006296157836914
+      ],
+      "initial_angle_rad": -0.028163809329271317,
+      "initial_angle_deg": -1.6136674095784203,
+      "final_angle_rad": 0.22873446345329285,
+      "final_angle_deg": 13.105519385063054
+    },
+    {
+      "episode": 14,
+      "seed": 56,
+      "num_steps": 8,
+      "total_reward": 8.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.02261260524392128,
+        -0.04830971732735634,
+        0.04808010533452034,
+        0.022460421547293663
+      ],
+      "final_state": [
+        -0.09482578188180923,
+        -1.6167316436767578,
+        0.22643882036209106,
+        2.580538511276245
+      ],
+      "initial_angle_rad": 0.04808010533452034,
+      "initial_angle_deg": 2.7547871142124505,
+      "final_angle_rad": 0.22643882036209106,
+      "final_angle_deg": 12.973988724668825
+    },
+    {
+      "episode": 15,
+      "seed": 57,
+      "num_steps": 9,
+      "total_reward": 9.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.018416671082377434,
+        -0.003168803174048662,
+        0.03412336856126785,
+        -0.015968019142746925
+      ],
+      "final_state": [
+        -0.12310589104890823,
+        -1.7665244340896606,
+        0.25382372736930847,
+        2.851167678833008
+      ],
+      "initial_angle_rad": 0.03412336856126785,
+      "initial_angle_deg": 1.955125001330048,
+      "final_angle_rad": 0.25382372736930847,
+      "final_angle_deg": 14.543028318540618
+    },
+    {
+      "episode": 16,
+      "seed": 58,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        -0.01909882016479969,
+        0.03798336163163185,
+        -0.025690855458378792,
+        -0.029157953336834908
+      ],
+      "final_state": [
+        -0.18704500794410706,
+        -1.9156006574630737,
+        0.2314612865447998,
+        3.0114312171936035
+      ],
+      "initial_angle_rad": -0.025690855458378792,
+      "initial_angle_deg": -1.4719775898457388,
+      "final_angle_rad": 0.2314612865447998,
+      "final_angle_deg": 13.261754839685217
+    },
+    {
+      "episode": 17,
+      "seed": 59,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        0.008774715475738049,
+        0.032606616616249084,
+        -0.0383056215941906,
+        -0.012257039546966553
+      ],
+      "final_state": [
+        -0.16009952127933502,
+        -1.9196946620941162,
+        0.21878807246685028,
+        2.992361068725586
+      ],
+      "initial_angle_rad": -0.0383056215941906,
+      "initial_angle_deg": -2.1947504489723095,
+      "final_angle_rad": 0.21878807246685028,
+      "final_angle_deg": 12.535633160152932
+    },
+    {
+      "episode": 18,
+      "seed": 60,
+      "num_steps": 10,
+      "total_reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        -0.017571618780493736,
+        -0.04728535935282707,
+        -0.04452791064977646,
+        0.04904915392398834
+      ],
+      "final_state": [
+        -0.20237980782985687,
+        -1.9992350339889526,
+        0.22390568256378174,
+        3.049548387527466
+      ],
+      "initial_angle_rad": -0.04452791064977646,
+      "initial_angle_deg": -2.551261350767822,
+      "final_angle_rad": 0.22390568256378174,
+      "final_angle_deg": 12.82885061990064
+    },
+    {
+      "episode": 19,
+      "seed": 61,
+      "num_steps": 9,
+      "total_reward": 9.0,
+      "terminated": true,
+      "truncated": false,
+      "initial_state": [
+        -0.01256257202476263,
+        0.02719356119632721,
+        0.01711430959403515,
+        0.020915484055876732
+      ],
+      "final_state": [
+        -0.14848177134990692,
+        -1.7348147630691528,
+        0.24009090662002563,
+        2.8497369289398193
+      ],
+      "initial_angle_rad": 0.01711430959403515,
+      "initial_angle_deg": 0.9805777090184673,
+      "final_angle_rad": 0.24009090662002563,
+      "final_angle_deg": 13.756195648797025
+    }
+  ],
+  "metadata": {
+    "policy": "ConstantActionPolicy(action=0)"
+  }
+}
