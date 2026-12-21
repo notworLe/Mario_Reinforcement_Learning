@@ -12,7 +12,7 @@ status: approved
 
 # LAB 1 — BÁO CÁO NGHIỆM THU PHASE 3 (DYNAMIC PROGRAMMING: VALUE ITERATION VS POLICY ITERATION)
 
-> **Đề bài:** [`QUESTION.md`](QUESTION.md) · **Tiếp nối:** [`PHASE1.md`](PHASE1.md), [`PHASE2.md`](PHASE2.md) · **Phạm vi:** Mục 4.4 (Value Iteration & Policy Iteration trên mô hình $\hat{P}, \hat{R}$ của Phase 2), Mục 4.5 (Đánh giá trên `CartPole-v1` thật so với Random Agent), và Mục 5 (5 câu phân tích bản chất). **Không chỉnh sửa bất kỳ file/artifact nào của Phase 1 & Phase 2.**
+> **Đề bài:** [`REQUIREMENT.md`](REQUIREMENT.md) · **Tiếp nối:** [`PHASE1.md`](PHASE1.md), [`PHASE2.md`](PHASE2.md) · **Phạm vi:** Mục 4.4 (Value Iteration & Policy Iteration trên mô hình $\hat{P}, \hat{R}$ của Phase 2), Mục 4.5 (Đánh giá trên `CartPole-v1` thật so với Random Agent), và Mục 5 (5 câu phân tích bản chất). **Không chỉnh sửa bất kỳ file/artifact nào của Phase 1 & Phase 2.**
 
 ---
 

@@ -12,7 +12,7 @@ status: approved
 
 # LAB 1 — BÁO CÁO TỔNG HỢP: NỀN TẢNG REINFORCEMENT LEARNING
 
-> **Tổng hợp trả lời toàn bộ câu hỏi của [`QUESTION.md`](QUESTION.md)** · **Chi tiết kỹ thuật từng phase:** [`PHASE1.md`](PHASE1.md) · [`PHASE2.md`](PHASE2.md) · [`PHASE3.md`](PHASE3.md)
+> **Tổng hợp trả lời toàn bộ câu hỏi của [`REQUIREMENT.md`](REQUIREMENT.md)** · **Chi tiết kỹ thuật từng phase:** [`PHASE1.md`](PHASE1.md) · [`PHASE2.md`](PHASE2.md) · [`PHASE3.md`](PHASE3.md)
 
 ---
 
@@ -42,6 +42,11 @@ Các thư viện bắt buộc và phụ trợ đã cài đặt, kiểm chứng c
 | **Reward / bước** | `+1.0` mỗi bước chưa kết thúc | `-1.0` mỗi bước chưa lên tới cờ |
 | **Giới hạn bước (`truncated`)** | `500` bước | `200` bước |
 | **Điều kiện dừng (`terminated`)** | `|x| > 2.4` hoặc `|θ| > 0.2095 rad (±12°)` | `position >= 0.5` (xe lên tới đỉnh cờ) |
+
+**Video demo HUD:**
+- **CartPole-v1 (terminated / no truncate):** Demo: [`../media/video/cart_poly_no_truncate.mp4`](../media/video/cart_poly_no_truncate.mp4)
+- **CartPole-v1 (truncate tại 500 bước):** Demo: [`../media/video/cart_poly_truncate.mp4`](../media/video/cart_poly_truncate.mp4)
+- **MountainCar-v0 (truncate & no truncate):** Demo: [`../media/video/mountain_car_truncate.mp4`](../media/video/mountain_car_truncate.mp4) *(riêng MountainCar: `no truncate = truncate` vì dễ nhìn)*
 
 ### Trả lời các câu hỏi Mục 2
 

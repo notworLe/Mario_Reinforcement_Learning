@@ -12,7 +12,7 @@ status: draft
 
 # LAB 1 — BÁO CÁO NGHIỆM THU PHASE 1 (MỤC 1 – 3)
 
-> **Đề bài:** [`QUESTION.md`](QUESTION.md) · **Phạm vi:** Mục 1 (Cài đặt thư viện), Mục 2 (Phân tích `CartPole-v1` & `MountainCar-v0`), Mục 3 (Random Agent & Learning Curve).
+> **Đề bài:** [`REQUIREMENT.md`](REQUIREMENT.md) · **Phạm vi:** Mục 1 (Cài đặt thư viện), Mục 2 (Phân tích `CartPole-v1` & `MountainCar-v0`), Mục 3 (Random Agent & Learning Curve).
 
 ---
 
@@ -32,7 +32,7 @@ status: draft
 
 ### 2.1. Thông số thực tế
 
-Script thực thi: [`labs/lab1/scripts/main.py`](../scripts/main.py) (`CartPole-v1`), [`labs/lab1/scripts/mountain_car.py`](../scripts/mountain_car.py) (`MountainCar-v0`).
+Script thực thi: [`labs/lab1/scripts/cart_poly.py`](../scripts/cart_poly.py) (`CartPole-v1`), [`labs/lab1/scripts/mountain_car.py`](../scripts/mountain_car.py) (`MountainCar-v0`).
 
 | Thành phần | `CartPole-v1` | `MountainCar-v0` |
 | :--- | :--- | :--- |
@@ -43,6 +43,11 @@ Script thực thi: [`labs/lab1/scripts/main.py`](../scripts/main.py) (`CartPole-
 | **`max_episode_steps`** | `500` | `200` |
 | **`terminated`** | `|x| > 2.4` hoặc `|angle| > 0.2095` rad (`±12°`) | `position >= 0.5` (xe lên tới cờ) |
 | **`truncated`** | Đạt `500` bước | Hết `200` bước chưa lên tới cờ |
+
+**Video demo HUD:**
+- **CartPole-v1 (terminated / no truncate):** Demo: [`../media/video/cart_poly_no_truncate.mp4`](../media/video/cart_poly_no_truncate.mp4)
+- **CartPole-v1 (truncate tại 500 bước):** Demo: [`../media/video/cart_poly_truncate.mp4`](../media/video/cart_poly_truncate.mp4)
+- **MountainCar-v0 (truncate & no truncate):** Demo: [`../media/video/mountain_car_truncate.mp4`](../media/video/mountain_car_truncate.mp4) *(riêng MountainCar: `no truncate = truncate` vì dễ nhìn)*
 
 ### 2.2. Trả lời câu hỏi Mục 2
 
@@ -100,7 +105,7 @@ Script thực thi: [`labs/lab1/scripts/random_agent.py`](../scripts/random_agent
 | Hạng mục | Trạng thái | Artifact |
 | :--- | :---: | :--- |
 | Mục 1: Cài đặt thư viện | ✅ Đạt | `gymnasium 1.4.0`, `numpy 2.5.1`, `matplotlib 3.11.0` |
-| Mục 2: Inspect & HUD 2 môi trường | ✅ Đạt | [`main.py`](../scripts/main.py), [`mountain_car.py`](../scripts/mountain_car.py) |
+| Mục 2: Inspect & HUD 2 môi trường | ✅ Đạt | [`cart_poly.py`](../scripts/cart_poly.py), [`mountain_car.py`](../scripts/mountain_car.py) |
 | Mục 3: Random Agent (`200 ep`) & Learning Curve | ✅ Đạt | [`random_agent.py`](../scripts/random_agent.py), 2 ảnh `.png` |
 
 **Kết luận chuyển sang Phase 2:** State space của `CartPole-v1` là liên tục ($\mathbb{R}^4$), không hữu hạn, nên bước tiếp theo cần **rời rạc hóa trạng thái (bins)** và ước lượng mô hình chuyển trạng thái từ samples trước khi áp dụng Dynamic Programming.

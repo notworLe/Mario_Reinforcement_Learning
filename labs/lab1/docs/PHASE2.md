@@ -12,7 +12,7 @@ status: approved
 
 # LAB 1 — BÁO CÁO NGHIỆM THU PHASE 2 (PHẦN I: DỰNG MODEL-BASED MDP TỪ SAMPLES)
 
-> **Đề bài:** [`QUESTION.md`](QUESTION.md) · **Tiếp nối:** [`PHASE1.md`](PHASE1.md) · **Phạm vi:** Mục 4.1 (Mô hình hóa MDP), Mục 4.2 (Rời rạc hóa), Mục 4.3 (Ước lượng $\hat{P}, \hat{R}$ từ samples). **Không học policy, không chạy DP/VI ở báo cáo này** *(để Phase 3)*.
+> **Đề bài:** [`REQUIREMENT.md`](REQUIREMENT.md) · **Tiếp nối:** [`PHASE1.md`](PHASE1.md) · **Phạm vi:** Mục 4.1 (Mô hình hóa MDP), Mục 4.2 (Rời rạc hóa), Mục 4.3 (Ước lượng $\hat{P}, \hat{R}$ từ samples). **Không học policy, không chạy DP/VI ở báo cáo này** *(để Phase 3)*.
 
 ---
 
