@@ -140,13 +140,14 @@ def main() -> None:
     print(f"Nửa đầu ({half} ep)  : {np.mean(rewards[:half]):.2f}")
     print(f"Nửa sau ({half} ep)  : {np.mean(rewards[half:]):.2f}")
 
-    base_dir = Path(__file__).resolve().parent
+    output_dir = Path(__file__).resolve().parent.parent / "outputs" / "phase1"
+    output_dir.mkdir(parents=True, exist_ok=True)
     filename = (
         "random_agent_learning_curve.png"
         if args.env == "CartPole-v1"
         else f"random_agent_{args.env.lower().replace('-', '_')}_learning_curve.png"
     )
-    output_path = base_dir / filename
+    output_path = output_dir / filename
     plot_learning_curve(
         env_id=args.env,
         seed=args.seed,

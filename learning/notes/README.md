@@ -14,7 +14,7 @@ status: draft
 
 Thư mục này lưu các kiến thức lý thuyết, khái niệm cốt lõi và giải đáp câu hỏi trong quá trình tự học RL để làm dự án Mario.
 
-> Tài liệu hướng dẫn thao tác & tra cứu API nằm riêng tại [`docs/tutorial/gymnasium/README.md`](../tutorial/gymnasium/README.md).
+> Tài liệu hướng dẫn thao tác & tra cứu API nằm tại [`learning/tutorial/gymnasium/README.md`](../tutorial/gymnasium/README.md); các thí nghiệm tự học MDP nằm tại [`learning/mdp/docs/README.md`](../mdp/docs/README.md).
 
 ---
 

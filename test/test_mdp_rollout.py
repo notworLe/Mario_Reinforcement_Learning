@@ -251,15 +251,15 @@ class TestMDPRollout(unittest.TestCase):
             self.assertTrue(png_path.exists())
             self.assertEqual(png_path.read_bytes()[:8], PNG_MAGIC_BYTES)
 
-    def test_knowledge_mdp_scripts_and_readme_paths_are_consistent(self) -> None:
-        mdp_dir = REPO_ROOT / "knowledge" / "mdp"
+    def test_learning_mdp_scripts_and_readme_paths_are_consistent(self) -> None:
+        mdp_dir = REPO_ROOT / "learning" / "mdp"
         expected_scripts = {
             "mdp_action0_rollout.py": "mdp_action0_rollout",
             "mdp_angle_velocity_rollout.py": "mdp_angle_velocity_rollout",
             "mdp_full_state_rollout.py": "mdp_full_state_rollout",
         }
         for filename, output_subdir in expected_scripts.items():
-            script_path = mdp_dir / filename
+            script_path = mdp_dir / "scripts" / filename
             self.assertTrue(script_path.exists(), f"Missing script: {script_path}")
             spec = importlib.util.spec_from_file_location(f"check_{output_subdir}", script_path)
             self.assertIsNotNone(spec)
@@ -273,7 +273,7 @@ class TestMDPRollout(unittest.TestCase):
                 (mdp_dir / "outputs" / output_subdir).resolve(),
             )
 
-        readme_path = mdp_dir / "README.md"
+        readme_path = mdp_dir / "docs" / "README.md"
         self.assertTrue(readme_path.exists())
         links = re.findall(r"\]\(([^)]+)\)", readme_path.read_text(encoding="utf-8"))
         self.assertGreater(len(links), 0)

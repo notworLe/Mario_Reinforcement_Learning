@@ -12,7 +12,7 @@ status: draft
 
 # 02. Random Agent Baseline (CartPole-v1)
 
-Ghi nhận kết quả thực nghiệm từ [`labs/lab1/random_agent.py`](../../labs/lab1/random_agent.py) (`200 episodes`, `seed=42`) và trả lời 4 câu hỏi cốt lõi về vai trò của Policy trong RL.
+Ghi nhận kết quả thực nghiệm từ [`labs/lab1/scripts/random_agent.py`](../../labs/lab1/scripts/random_agent.py) (`200 episodes`, `seed=42`) và trả lời 4 câu hỏi cốt lõi về vai trò của Policy trong RL.
 
 ---
 
@@ -24,7 +24,7 @@ Ghi nhận kết quả thực nghiệm từ [`labs/lab1/random_agent.py`](../../
 | Min / Max reward | `9` / `91` *(tối đa của game là `500`)* |
 | Trung bình nửa đầu (`100 ep`) | `25.22` |
 | Trung bình nửa sau (`100 ep`) | `22.31` |
-| Biểu đồ Learning Curve | [`labs/lab1/random_agent_learning_curve.png`](../../labs/lab1/random_agent_learning_curve.png) |
+| Biểu đồ Learning Curve | [`labs/lab1/outputs/phase1/random_agent_learning_curve.png`](../../labs/lab1/outputs/phase1/random_agent_learning_curve.png) |
 
 ---
 

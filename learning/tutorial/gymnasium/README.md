@@ -14,7 +14,7 @@ status: draft
 
 Tài liệu hướng dẫn thực hành cách dùng **Gymnasium**, sample code chuẩn, danh sách API cốt lõi và mẹo sử dụng cho dự án Mario RL.
 
-> **Kiến thức nền tảng** (`State` vs `Observation`, `Discrete` vs `Box`, `terminated` vs `truncated`, lý do cần Wrapper cho Mario) đã được tách riêng tại [`docs/learning/01_gymnasium_concepts.md`](../../learning/01_gymnasium_concepts.md).
+> **Kiến thức nền tảng** (`State` vs `Observation`, `Discrete` vs `Box`, `terminated` vs `truncated`, lý do cần Wrapper cho Mario) đã được tách riêng tại [`learning/notes/01_gymnasium_concepts.md`](../../notes/01_gymnasium_concepts.md).
 
 ---
 

@@ -14,7 +14,7 @@ status: draft
 
 Tổng hợp ngắn gọn các khái niệm nền tảng cần hiểu khi làm quen với Gymnasium cho bài toán Mario tự học chơi.
 
-> Xem cách viết code & tra cứu API tại [`docs/tutorial/gymnasium/README.md`](../tutorial/gymnasium/README.md).
+> Xem cách viết code & tra cứu API tại [`learning/tutorial/gymnasium/README.md`](../tutorial/gymnasium/README.md).
 
 ---
 

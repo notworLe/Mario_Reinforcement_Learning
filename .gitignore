@@ -224,3 +224,10 @@ __marimo__/
 
 # Large raw RL datasets (shared externally via Drive; metadata & sha256 stay in Git)
 data/raw/*.npz
+
+# Local IDE, scratch, and exported binary bundles
+.idea/
+temp/
+*.zip
+**/docs/*.pdf
+

@@ -24,7 +24,7 @@ from src.rl.types import (
     Transition,
 )
 
-DEFAULT_OUTPUT_DIR = SCRIPT_DIR / "outputs" / "mdp_full_state_rollout"
+DEFAULT_OUTPUT_DIR = SCRIPT_DIR.parent / "outputs" / "mdp_full_state_rollout"
 
 
 def _format_state(values: tuple[float, ...]) -> str:

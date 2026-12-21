@@ -39,7 +39,7 @@ from src.rl.model_audit import (
 DEFAULT_BINS_GRID: tuple[int, ...] = (4, 6, 8, 10, 14, 18)
 DEFAULT_N_GRID: tuple[int, ...] = (10_000, 50_000, 100_000, 250_000, 500_000)
 DEFAULT_RAW_PATH = REPO_ROOT / "data" / "raw" / "cartpole_500k.npz"
-DEFAULT_OUTPUT_DIR = SCRIPT_DIR / "outputs" / "phase2"
+DEFAULT_OUTPUT_DIR = SCRIPT_DIR.parent / "outputs" / "phase2"
 
 
 def _save_csv(rows: list[dict[str, Any]], csv_path: Path) -> None:

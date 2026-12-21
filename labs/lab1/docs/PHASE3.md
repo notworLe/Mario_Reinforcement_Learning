@@ -31,7 +31,7 @@ status: approved
 | :--- | :--- | :--- |
 | **Input (Read-only Phase 2)** | [`outputs/phase2/nb_10/`](../outputs/phase2/nb_10/), [`outputs/phase2/nb_14/`](../outputs/phase2/nb_14/) | `counts_a0.npz`, `counts_a1.npz`, `n_sa.npz`, `metrics.json` (hàng = $s$, cột = $s'$, `TERM = NB⁴`) |
 | **Core tái sử dụng** | [`src/rl/discretizer.py`](../../../src/rl/discretizer.py) | Rời rạc hóa & giải mã 4D `(x, ẋ, θ, θ̇)` đúng thứ tự Phase 2 (không viết lại) |
-| **Code Phase 3** | [`src/rl/dp.py`](../../../src/rl/dp.py), [`src/evaluation/dp_plots.py`](../../../src/evaluation/dp_plots.py), [`labs/lab1/phase3_dp.py`](../phase3_dp.py) | Bộ giải VI / PI-iter / PI-spsolve, subprocess đo Peak RSS, 4 biểu đồ + histogram chẩn đoán |
+| **Code Phase 3** | [`src/rl/dp.py`](../../../src/rl/dp.py), [`src/evaluation/dp_plots.py`](../../../src/evaluation/dp_plots.py), [`labs/lab1/scripts/phase3_dp.py`](../scripts/phase3_dp.py) | Bộ giải VI / PI-iter / PI-spsolve, subprocess đo Peak RSS, 4 biểu đồ + histogram chẩn đoán |
 | **Unit Tests** | [`test/test_phase3_dp.py`](../../../test/test_phase3_dp.py) | Kiểm chứng tổng hàng $P = 1$, `TERM` self-loop, Toy MDP, cross-check & artifact Phase 3 |
 | **Output `NB = 10`** | [`outputs/phase3/nb_10/`](../outputs/phase3/nb_10/) | `V_vi.npy`, `pi_vi.npy`, `V_pi.npy`, `pi_pi.npy`, `V_pi_{iter,spsolve}.npy`, `convergence.csv`, `metrics.json`, `eval_vs_random.csv`, 4 ảnh PNG + `visited_nsa_hist.png` |
 | **Output `NB = 14`** | [`outputs/phase3/nb_14/`](../outputs/phase3/nb_14/) | Bộ artifact & 5 ảnh PNG tương tự cho `NB = 14` |
@@ -272,7 +272,7 @@ State `5595` ứng với bộ 4 bin `(5, 5, 9, 5)` — tức xe gần tâm ($x \
 
 - **Lệnh chạy đầy đủ (Step 0 → Step 7, 3 subprocess/phương pháp):**
   ```powershell
-  python labs/lab1/phase3_dp.py --bins 10 14 --runs 3 --gamma 0.99 --eps 1e-6 --eps-eval 1e-7 --eval-episodes 100 --random-episodes 10000 --seed 42 --worker-timeout 180
+  python labs/lab1/scripts/phase3_dp.py --bins 10 14 --runs 3 --gamma 0.99 --eps 1e-6 --eps-eval 1e-7 --eval-episodes 100 --random-episodes 10000 --seed 42 --worker-timeout 180
   ```
 - **Lệnh chạy toàn bộ unit test kiểm chứng:**
   ```powershell

@@ -148,11 +148,11 @@ $$\hat{P}(s' \mid s, a) = \frac{\text{count}(s, a, s')}{\text{count}(s, a)}, \qq
 ## 8. Tái lập
 
 ```powershell
-python labs/lab1/phase2_model_audit.py --sampling uniform --seed 42
+python labs/lab1/scripts/phase2_model_audit.py --sampling uniform --seed 42
 python -m unittest discover -s test -p "test_*.py" -v
 ```
 
-- Script: [`labs/lab1/phase2_model_audit.py`](../phase2_model_audit.py) · Core: [`src/rl/discretizer.py`](../../../src/rl/discretizer.py), [`src/rl/model_audit.py`](../../../src/rl/model_audit.py), [`src/evaluation/visualization.py`](../../../src/evaluation/visualization.py).
+- Script: [`labs/lab1/scripts/phase2_model_audit.py`](../scripts/phase2_model_audit.py) · Core: [`src/rl/discretizer.py`](../../../src/rl/discretizer.py), [`src/rl/model_audit.py`](../../../src/rl/model_audit.py), [`src/evaluation/visualization.py`](../../../src/evaluation/visualization.py).
 
 ---
 

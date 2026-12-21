@@ -73,9 +73,9 @@ Các thư viện bắt buộc và phụ trợ đã cài đặt, kiểm chứng c
 | **Trung bình nửa đầu / nửa sau (`100 ep` mỗi nửa)** | `25.22` → `22.31` | `-200.00` → `-200.00` |
 | **Tỷ lệ đạt mục tiêu** | `0 / 200` (`0%`) | `0 / 200` (`0%`) |
 
-![CartPole-v1 Random Agent Learning Curve](../random_agent_learning_curve.png)
+![CartPole-v1 Random Agent Learning Curve](../outputs/phase1/random_agent_learning_curve.png)
 
-![MountainCar-v0 Random Agent Learning Curve](../random_agent_mountaincar_v0_learning_curve.png)
+![MountainCar-v0 Random Agent Learning Curve](../outputs/phase1/random_agent_mountaincar_v0_learning_curve.png)
 
 ### Trả lời các câu hỏi Mục 3
 

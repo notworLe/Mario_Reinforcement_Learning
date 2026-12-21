@@ -404,7 +404,9 @@ def main() -> None:
         )
 
     if args.experiment:
-        plot_path = Path(__file__).resolve().parent / "mdp_phase2_analysis.png"
+        output_dir = Path(__file__).resolve().parent.parent / "outputs"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        plot_path = output_dir / "mdp_phase2_analysis.png"
         run_phase2_experiments(output_plot=plot_path, seed=args.seed, show=not args.no_show)
 
 

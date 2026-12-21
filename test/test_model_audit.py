@@ -236,12 +236,16 @@ class TestPhase2ModelAudit(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, "data/raw/cartpole_500k.npz must be gitignored.")
 
         # Verify script path resolution
-        script_path = REPO_ROOT / "labs" / "lab1" / "phase2_model_audit.py"
+        script_path = REPO_ROOT / "labs" / "lab1" / "scripts" / "phase2_model_audit.py"
         spec = importlib.util.spec_from_file_location("check_phase2_script", script_path)
         assert spec is not None and spec.loader is not None
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         self.assertEqual(module.REPO_ROOT.resolve(), REPO_ROOT.resolve())
+        self.assertEqual(
+            module.DEFAULT_OUTPUT_DIR.resolve(),
+            (REPO_ROOT / "labs" / "lab1" / "outputs" / "phase2").resolve(),
+        )
 
     def test_phase2_report_links_and_metrics_match_outputs(self) -> None:
         doc_path = REPO_ROOT / "labs" / "lab1" / "docs" / "PHASE2.md"

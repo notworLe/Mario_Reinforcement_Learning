@@ -32,7 +32,7 @@ status: draft
 
 ### 2.1. Thông số thực tế
 
-Script thực thi: [`labs/lab1/main.py`](../main.py) (`CartPole-v1`), [`labs/lab1/mountain_car.py`](../mountain_car.py) (`MountainCar-v0`).
+Script thực thi: [`labs/lab1/scripts/main.py`](../scripts/main.py) (`CartPole-v1`), [`labs/lab1/scripts/mountain_car.py`](../scripts/mountain_car.py) (`MountainCar-v0`).
 
 | Thành phần | `CartPole-v1` | `MountainCar-v0` |
 | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ Script thực thi: [`labs/lab1/main.py`](../main.py) (`CartPole-v1`), [`labs/lab
 
 ### 3.1. Kết quả thực nghiệm (`200 episodes`, `seed=42`, `window=20`)
 
-Script thực thi: [`labs/lab1/random_agent.py`](../random_agent.py).
+Script thực thi: [`labs/lab1/scripts/random_agent.py`](../scripts/random_agent.py).
 
 | Chỉ số | `CartPole-v1` | `MountainCar-v0` |
 | :--- | :---: | :---: |
@@ -77,9 +77,9 @@ Script thực thi: [`labs/lab1/random_agent.py`](../random_agent.py).
 | **Trung bình nửa sau (100 ep)** | `22.31` | `-200.00` |
 | **Tỷ lệ đạt mục tiêu** | `0 / 200` (`0%`) | `0 / 200` (`0%`) |
 
-![CartPole-v1 Random Agent Learning Curve](../random_agent_learning_curve.png)
+![CartPole-v1 Random Agent Learning Curve](../outputs/phase1/random_agent_learning_curve.png)
 
-![MountainCar-v0 Random Agent Learning Curve](../random_agent_mountaincar_v0_learning_curve.png)
+![MountainCar-v0 Random Agent Learning Curve](../outputs/phase1/random_agent_mountaincar_v0_learning_curve.png)
 
 ### 3.2. Phân tích & Trả lời câu hỏi Mục 3
 
@@ -100,7 +100,7 @@ Script thực thi: [`labs/lab1/random_agent.py`](../random_agent.py).
 | Hạng mục | Trạng thái | Artifact |
 | :--- | :---: | :--- |
 | Mục 1: Cài đặt thư viện | ✅ Đạt | `gymnasium 1.4.0`, `numpy 2.5.1`, `matplotlib 3.11.0` |
-| Mục 2: Inspect & HUD 2 môi trường | ✅ Đạt | [`main.py`](../main.py), [`mountain_car.py`](../mountain_car.py) |
-| Mục 3: Random Agent (`200 ep`) & Learning Curve | ✅ Đạt | [`random_agent.py`](../random_agent.py), 2 ảnh `.png` |
+| Mục 2: Inspect & HUD 2 môi trường | ✅ Đạt | [`main.py`](../scripts/main.py), [`mountain_car.py`](../scripts/mountain_car.py) |
+| Mục 3: Random Agent (`200 ep`) & Learning Curve | ✅ Đạt | [`random_agent.py`](../scripts/random_agent.py), 2 ảnh `.png` |
 
 **Kết luận chuyển sang Phase 2:** State space của `CartPole-v1` là liên tục ($\mathbb{R}^4$), không hữu hạn, nên bước tiếp theo cần **rời rạc hóa trạng thái (bins)** và ước lượng mô hình chuyển trạng thái từ samples trước khi áp dụng Dynamic Programming.

@@ -6,8 +6,8 @@ OS Peak RSS (including native C/SuperLU memory), evaluates the DP policy on real
 and generates all required artifacts and 4 PNG charts per NB.
 
 Usage:
-    python labs/lab1/phase3_dp.py
-    python labs/lab1/phase3_dp.py --bins 10 14 --runs 3 --eval-episodes 100 --seed 42
+    python labs/lab1/scripts/phase3_dp.py
+    python labs/lab1/scripts/phase3_dp.py --bins 10 14 --runs 3 --eval-episodes 100 --seed 42
 """
 
 from __future__ import annotations
