@@ -1,0 +1,24 @@
+# Cấu hình mặc định: FrozenLake 4x4 mặt băng trơn (stochastic)
+seed: 248
+
+env:
+  id: FrozenLake-v1
+  map_name: "4x4"
+  is_slippery: true
+
+train:
+  algorithm: q_learning
+  episodes: 10000
+  alpha: 0.1
+  gamma: 0.99
+  eps_start: 1.0
+  eps_min: 0.01
+  eps_decay: 0.9995
+  log_every: 1000
+
+eval:
+  episodes: 500
+
+output:
+  dir: outputs/frozenlake_4x4_slippery
+  ma_window: 500

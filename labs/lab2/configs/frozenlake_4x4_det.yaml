@@ -1,0 +1,24 @@
+# Cấu hình đối chiếu: FrozenLake 4x4 không trơn (deterministic)
+seed: 248
+
+env:
+  id: FrozenLake-v1
+  map_name: "4x4"
+  is_slippery: false
+
+train:
+  algorithm: q_learning
+  episodes: 2000
+  alpha: 0.1
+  gamma: 0.99
+  eps_start: 1.0
+  eps_min: 0.01
+  eps_decay: 0.997
+  log_every: 500
+
+eval:
+  episodes: 200
+
+output:
+  dir: outputs/frozenlake_4x4_det
+  ma_window: 200
