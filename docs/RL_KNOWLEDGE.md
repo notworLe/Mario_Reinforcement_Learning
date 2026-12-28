@@ -164,3 +164,97 @@ load model + (config, preprocessing) → env.reset
 
 ### Cấu trúc code gợi ý
 `train.py` (có `--resume`), `evaluate.py`, `infer.py` dùng chung 1 file config và 1 module tiền xử lý. Viết sẵn `evaluate(policy_fn, env, n_episodes, seed)` dùng chung cho mọi thuật toán.
+
+
+## 8. Detail
+### Return $G_t$
+| Return $G_t=\sum_k \gamma^k r_{t+k}$ | Tổng thưởng chiết khấu |
+
+**What:** tổng thưởng nhận được từ bước $t$ trở đi, trong một lần chơi cụ thể. Thưởng càng xa càng bị nhân $\gamma$ nhỏ đi.
+
+**Example:** Số thật (CartPole, $r=+1$ mỗi bước, $\gamma=0.99$):
+ - Sống 22 bước (random) → $G\approx 19.8$
+- Sống 500 bước → $G\approx 99.3$
+- Trần lý thuyết: $1/(1-\gamma)=100$
+
+### Value $V^\pi(s)$
+là "con số độ tốt"  
+
+What: return trung bình nếu bắt đầu ở state $s$ rồi chơi theo policy $\pi$.
+
+$G_t$ = 1 lần chơi. $V$ = trung bình vô số lần chơi.
+Ví dụ: gậy thẳng gần tâm thì $V$ cao (còn sống lâu). Sát biên $12^\circ$ thì $V$ thấp.
+
+---
+
+## 9. Phân loại bài toán & thành phần RL
+
+### 9.1. Loại bài toán (Setting)
+
+| Setting | Đặc điểm |
+| :--- | :--- |
+| Bandit | Chỉ 1 bước, không có state (ví dụ chọn quảng cáo) |
+| Contextual bandit | 1 bước, có state/ngữ cảnh |
+| MDP | Nhiều bước, có state, thấy đủ state (Lab 1, 2) |
+| POMDP | Chỉ thấy một phần state |
+| Multi-agent | Nhiều agent: hợp tác, đối kháng, hỗn hợp |
+| Offline RL | Chỉ có dữ liệu cũ, không tương tác thêm |
+| Imitation / Inverse RL | Học bắt chước hoặc suy ra reward từ chuyên gia |
+
+### 9.2. Môi trường (Environment)
+
+| Trục | Loại | Ví dụ |
+| :--- | :--- | :--- |
+| State | Rời rạc / Liên tục | FrozenLake / CartPole |
+| Action | Rời rạc / Liên tục | 4 hướng / lực đẩy robot |
+| Quan sát | Đầy đủ / Một phần | MDP / POMDP |
+| Chuyển trạng thái | Tất định / Ngẫu nhiên | CartPole (gần tất định) / FrozenLake `is_slippery=True` |
+| Kết thúc | Episodic / Continuing | Có đích hoặc thất bại / chạy mãi (điều khiển nhiệt độ) |
+| Tính chất theo thời gian | Dừng (stationary) / Thay đổi | Luật cố định / luật đổi theo thời gian |
+| Số agent | Single / Multi | Lab 1, 2 / game nhiều người |
+| Model | Biết trước / Không biết | DP có $\hat{P}$ / Q-learning |
+
+### 9.3. Agent
+
+| Trục | Loại | Thuật toán ví dụ |
+| :--- | :--- | :--- |
+| Có model? | Model-based / Model-free | VI, PI / Q-learning |
+| Học cái gì | Value-based / Policy-based / Actor-Critic | Q-learning / REINFORCE / PPO |
+| Học từ đâu | On-policy / Off-policy | SARSA / Q-learning |
+| Cách cập nhật | DP / MC / TD | Có model / cuối episode / từng bước |
+| Cách biểu diễn | Tabular / Function approximation | Q-table / DQN |
+
+### 9.4. Reward
+
+| Trục | Loại | Ví dụ |
+| :--- | :--- | :--- |
+| Độ dày | Dense (nhiều) / Sparse (thưa) | CartPole `+1` mỗi bước / FrozenLake chỉ `+1` ở đích |
+| Thời điểm | Tức thời / Trễ (delayed) | Thưởng chỉ khi thắng ván cờ |
+| Dấu | Dương / Âm (phạt, chi phí mỗi bước) | Rơi lỗ `-1`, mỗi bước `-1` |
+| Nguồn | Extrinsic (từ môi trường) / Intrinsic (tò mò, tự sinh) | Điểm game / thưởng khi thăm state mới |
+| Thiết kế | Thô / Shaped (thêm thưởng dẫn đường) | Thưởng khi tiến gần đích |
+| Số mục tiêu | Vô hướng / Đa mục tiêu | Nhanh và an toàn và tiết kiệm |
+| Nguồn gốc | Tự thiết kế / Học từ con người | RLHF, Inverse RL |
+
+### 9.5. Policy
+
+| Trục | Loại | Ghi chú |
+| :--- | :--- | :--- |
+| Hình thức | Tất định $\pi(s)=a$ / Ngẫu nhiên $\pi(a\mid s)$ | Ngẫu nhiên giúp khám phá |
+| Cách chọn khi học | Greedy / $\varepsilon$-greedy / Softmax | Greedy dùng khi triển khai |
+| Vai trò | Behavior ($b$) / Target ($\pi$) | On/off-policy |
+| Biểu diễn | Bảng / Có tham số $\pi_\theta$ (mạng) | Tabular / PPO |
+| Action liên tục | Phân phối Gaussian | SAC, PPO |
+| Phụ thuộc | Chỉ vào state hiện tại (Markov) / vào lịch sử (cần RNN) | POMDP |
+
+### 9.6. Đối chiếu Lab 1 & Lab 2
+
+| Trục | CartPole (Lab 1) | FrozenLake (Lab 2) |
+| :--- | :--- | :--- |
+| State | Liên tục (phải chia bins) | Rời rạc |
+| Action | Rời rạc (2) | Rời rạc (4) |
+| Chuyển trạng thái | Gần tất định | Ngẫu nhiên (khi trơn) |
+| Reward | Dense (`+1`/bước) | Sparse (`+1` ở đích) |
+| Kết thúc | Episodic | Episodic |
+| Agent | Model-based DP | Model-free TD (off/on-policy) |
+| Biểu diễn | Tabular (sau rời rạc hóa) | Tabular |
