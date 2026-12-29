@@ -1,0 +1,4 @@
+name,visit_type,update_rule,n_episodes,eps_schedule,train_last1k_win_pct,eval_win_pct,eval_hole_pct,eval_trunc_pct,eval_steps_all,eval_steps_win,train_time_s
+E1_scratch_every_visit,every_visit,alpha=0.1,10000,0.1->0.1 (d=1.0),88.6,100.0,0.0,0.0,6.0,6.0,4.87
+E3_first_visit_10k,first_visit,alpha=0.01,10000,1.0->0.05 (d=0.9997),92.6,100.0,0.0,0.0,6.0,6.0,3.66
+E5_first_visit_sample_avg_25k,first_visit,1/N,25000,1.0->0.05 (d=0.99985),95.6,100.0,0.0,0.0,6.0,6.0,16.68
