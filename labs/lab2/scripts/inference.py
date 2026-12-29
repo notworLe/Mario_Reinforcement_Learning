@@ -1,11 +1,14 @@
 import argparse
 from pathlib import Path
+from typing import Any
+
+import gymnasium as gym
 
 from config import ACTION_ARROWS, DEFAULT_CONFIG_PATH, get_model_path, load_config, make_env
 from model import QTable
 
 
-def run_episode(env, q_table, seed=None):
+def run_episode(env: gym.Env, q_table: QTable, seed: int | None = None) -> dict[str, Any]:
     """Chạy suy luận (inference) 1 ván hoàn chỉnh bằng chính sách Greedy ``argmax Q(s, a)``.
 
     :param env: Môi trường Gymnasium (có thể bật ``render_mode="human"`` để quan sát trực quan).
@@ -48,7 +51,14 @@ def run_episode(env, q_table, seed=None):
     }
 
 
-def run_inference(cfg, model_path=None, episodes=1, seed=None, render=False, verbose=True):
+def run_inference(
+    cfg: dict[str, Any],
+    model_path: str | Path | None = None,
+    episodes: int = 1,
+    seed: int | None = None,
+    render: bool = False,
+    verbose: bool = True,
+) -> list[dict[str, Any]]:
     """Thực thi giai đoạn suy luận: nạp ``q_table.npy`` và chạy ``episodes`` ván Greedy.
 
     :param cfg: Từ điển cấu hình đọc từ ``load_config()``.
@@ -95,7 +105,7 @@ def run_inference(cfg, model_path=None, episodes=1, seed=None, render=False, ver
         env.close()                                               # -> đóng môi trường
 
 
-def parse_args():
+def parse_args() -> argparse.Namespace:
     """Đọc tham số dòng lệnh cho giai đoạn suy luận (``inference.py``).
 
     :return: Đối tượng ``Namespace`` gồm ``config``, ``model``, ``episodes``, ``seed`` và ``render``.
@@ -110,7 +120,7 @@ def parse_args():
     return parser.parse_args()
 
 
-def main():
+def main() -> None:
     """Entrypoint CLI cho ``inference.py``: nạp YAML và gọi ``run_inference()``.
 
     :return: Không trả về giá trị.

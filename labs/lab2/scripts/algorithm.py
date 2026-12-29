@@ -1,41 +1,58 @@
+import gymnasium as gym
 import numpy as np
 
+import config  # noqa: F401  # bảo đảm REPO_ROOT nằm trong sys.path để import `src.config`
 from model import QTable
+from src.config import DEFAULT_SEED, get_rng, set_seed
 
 
-def epsilon_greedy(Q, state, epsilon, rng):
-    """Chọn action ngẫu nhiên với xác suất ``epsilon``, ngược lại chọn action có ``Q`` lớn nhất (phá hòa ngẫu nhiên).
+def epsilon_greedy(Q: QTable | np.ndarray, state: int, epsilon: float) -> int:
+    """Chọn 1 hành động theo chính sách ``epsilon``-greedy (phá hòa ngẫu nhiên khi nhiều action bằng Q max).
 
-    :param Q: Ma trận Q kích thước ``(|S|, |A|)`` kiểu ``float64``.
-    :type Q: np.ndarray
-    :param state: Chỉ số trạng thái hiện tại ``s`` (``0 .. |S|-1``).
+    Bộ sinh số ngẫu nhiên ``rng`` luôn được lấy tự động từ ``root/src/config.py`` (``get_rng()``),
+    không cần truyền vào hàm.
+
+    :param Q: Đối tượng ``QTable`` hoặc ma trận NumPy 2D ``q_table.Q`` shape ``(|S|, |A|)`` = ``(16, 4)``.
+    :type Q: QTable | np.ndarray
+    :param state: Chỉ số ô hiện tại ``s`` lấy từ ``env.reset()`` hoặc ``env.step()`` (``0 .. 15``).
     :type state: int
-    :param epsilon: Xác suất khám phá (exploration rate) trong đoạn ``[0.0, 1.0]``.
+    :param epsilon: Xác suất đi bừa để khám phá, nằm trong ``[0.0, 1.0]`` (``1.0`` = 100% random, ``0.0`` = 100% greedy).
     :type epsilon: float
-    :param rng: Bộ sinh số ngẫu nhiên của NumPy.
-    :type rng: np.random.Generator
-    :return: Chỉ số hành động được chọn (``0``: Left, ``1``: Down, ``2``: Right, ``3``: Up).
+    :return: Đúng 1 số nguyên ``action`` để truyền vào ``env.step(action)`` (``0``: Left, ``1``: Down, ``2``: Right, ``3``: Up).
     :rtype: int
-    """
-    if rng.random() < epsilon:                                    # -> bool: True với xác suất epsilon (khám phá)
-        return int(rng.integers(Q.shape[1]))                      # -> int ngẫu nhiên đều ∈ {0, 1, 2, 3}
 
-    q_values = Q[state]                                           # -> ndarray shape (4,), float64 (4 giá trị Q của state)
+    Ví dụ Input -> Output thực tế::
+
+        from src.config import set_seed
+
+        set_seed(248)                                             # cố định RNG dùng chung trong root/src/config.py
+        q_table = QTable(16, 4)
+
+        # Truyền `q_table` hay `q_table.Q` đều hợp lệ:
+        action = epsilon_greedy(q_table, state=0, epsilon=1.0)    # -> 3 (int: Up)
+        action = epsilon_greedy(q_table.Q, state=14, epsilon=0.0) # -> 1 (int: Down nếu Q[14,1] lớn nhất)
+    """
+    q_matrix = Q.Q if isinstance(Q, QTable) else Q                # -> ndarray shape (|S|, |A|), float64
+    rng = get_rng()                                               # -> lấy RNG dùng chung từ root/src/config.py
+    if rng.random() < epsilon:                                    # -> bool: True với xác suất epsilon (khám phá)
+        return int(rng.integers(q_matrix.shape[1]))               # -> int ngẫu nhiên đều ∈ {0, 1, 2, 3}
+
+    q_values = q_matrix[state]                                    # -> ndarray shape (4,), float64 (4 giá trị Q của state)
     best_actions = np.flatnonzero(q_values == np.max(q_values))   # -> ndarray shape (k,), int64 (các action đồng hạng max)
     return int(rng.choice(best_actions))                          # -> int ∈ {0, 1, 2, 3} (phá hòa ngẫu nhiên nếu bằng nhau)
 
 
 def q_learning(
-    env,
-    n_episodes=10_000,
-    alpha=0.1,
-    gamma=0.99,
-    eps_start=1.0,
-    eps_min=0.01,
-    eps_decay=0.9995,
-    seed=248,
-    log_every=1_000,
-):
+    env: gym.Env,
+    n_episodes: int = 10_000,
+    alpha: float = 0.1,
+    gamma: float = 0.99,
+    eps_start: float = 1.0,
+    eps_min: float = 0.01,
+    eps_decay: float = 0.9995,
+    seed: int = DEFAULT_SEED,
+    log_every: int = 1_000,
+) -> tuple[QTable, list[dict[str, int | float]], np.ndarray]:
     """Huấn luyện agent theo thuật toán Q-learning (Off-policy TD Control) cơ bản.
 
     :param env: Môi trường Gymnasium rời rạc (vd ``FrozenLake-v1``).
@@ -61,7 +78,7 @@ def q_learning(
     :rtype: tuple[QTable, list[dict], np.ndarray]
     """
     q_table = QTable(env.observation_space.n, env.action_space.n)  # -> QTable, Q shape (16, 4) float64 toàn 0.0
-    rng = np.random.default_rng(seed)                             # -> np.random.Generator (seed=248)
+    set_seed(seed)                                                # -> đặt lại RNG dùng chung ở root/src/config.py
     epsilon = eps_start                                           # -> float: bắt đầu ở 1.0, giảm dần về eps_min
 
     episode_rewards = np.zeros(n_episodes, dtype=np.float64)      # -> ndarray shape (10000,), float64 (0.0 hoặc 1.0)
@@ -76,7 +93,7 @@ def q_learning(
         steps = 0                                                 # -> int (tối đa 100 bước trên map 4x4)
 
         while True:
-            action = epsilon_greedy(q_table.Q, state, epsilon, rng)        # -> int ∈ {0, 1, 2, 3}
+            action = epsilon_greedy(q_table.Q, state, epsilon)             # -> int ∈ {0, 1, 2, 3} (dùng RNG từ root/src/config.py)
             next_state, reward, terminated, truncated, _ = env.step(action)
             # -> next_state: int ∈ 0..15 | reward: 0 hoặc 1 | terminated: bool (H/G) | truncated: bool (đủ 100 bước)
 

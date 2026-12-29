@@ -1,14 +1,22 @@
 import argparse
 from pathlib import Path
+from typing import Any
 
+import gymnasium as gym
 import numpy as np
 
 from config import DEFAULT_CONFIG_PATH, get_model_path, get_output_dir, load_config, make_env
 from model import QTable
+from src.config import get_rng, set_seed
 from visualization import plot_eval_comparison
 
 
-def evaluate_policy(env, q_table=None, n_episodes=500, seed=100_248):
+def evaluate_policy(
+    env: gym.Env,
+    q_table: QTable | None = None,
+    n_episodes: int = 500,
+    seed: int = 100_248,
+) -> dict[str, int | float]:
     """Đánh giá định lượng chính sách trên môi trường thật (tắt exploration).
 
     :param env: Môi trường Gymnasium để chạy kiểm thử.
@@ -23,7 +31,7 @@ def evaluate_policy(env, q_table=None, n_episodes=500, seed=100_248):
         ``avg_steps_all`` và ``avg_steps_win``.
     :rtype: dict[str, int | float]
     """
-    rng = np.random.default_rng(seed)                             # -> Generator riêng cho đánh giá (độc lập với train)
+    set_seed(seed)                                                # -> đặt lại RNG dùng chung ở root/src/config.py cho đợt đánh giá
     wins = 0                                                      # -> int: số ván tới đích G
     holes = 0                                                     # -> int: số ván rơi xuống lỗ H
     truncated_count = 0                                           # -> int: số ván chạm giới hạn 100 bước
@@ -36,7 +44,7 @@ def evaluate_policy(env, q_table=None, n_episodes=500, seed=100_248):
 
         while True:
             if q_table is None:
-                action = int(rng.integers(env.action_space.n))    # -> int ngẫu nhiên ∈ {0..3} (Random Agent)
+                action = int(get_rng().integers(env.action_space.n))  # -> int ngẫu nhiên ∈ {0..3} (RNG từ root/src/config.py)
             else:
                 action = q_table.best_action(state)               # -> int argmax Q[state] (Greedy, tắt epsilon)
 
@@ -64,7 +72,13 @@ def evaluate_policy(env, q_table=None, n_episodes=500, seed=100_248):
     }
 
 
-def run_eval(cfg, model_path=None, random_only=False, save_plots=True, verbose=True):
+def run_eval(
+    cfg: dict[str, Any],
+    model_path: str | Path | None = None,
+    random_only: bool = False,
+    save_plots: bool = True,
+    verbose: bool = True,
+) -> dict[str, Any]:
     """Thực thi giai đoạn đánh giá: nạp ``q_table.npy``, chấm Random vs Greedy và lưu biểu đồ.
 
     :param cfg: Từ điển cấu hình đọc từ ``load_config()``.
@@ -151,7 +165,7 @@ def run_eval(cfg, model_path=None, random_only=False, save_plots=True, verbose=T
         env.close()                                               # -> đóng môi trường
 
 
-def parse_args():
+def parse_args() -> argparse.Namespace:
     """Đọc tham số dòng lệnh cho giai đoạn đánh giá (``eval.py``).
 
     :return: Đối tượng ``Namespace`` gồm ``config``, ``model``, ``random_only`` và ``no_plot``.
@@ -165,7 +179,7 @@ def parse_args():
     return parser.parse_args()
 
 
-def main():
+def main() -> None:
     """Entrypoint CLI cho ``eval.py``: nạp YAML và gọi ``run_eval()``.
 
     :return: Không trả về giá trị.

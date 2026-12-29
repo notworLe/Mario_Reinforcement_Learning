@@ -24,6 +24,7 @@ labs/lab2/
 │   ├── PHASES.md                           # Chia 3 Phase (Bài 1 / Bài 2 / Phần C) + trạng thái tiến độ
 │   ├── CODE_ARCHITECTURE.md                # Tài liệu này: ngụ ý sắp xếp code, folder struct & cách dùng
 │   ├── SCRIPT_DATA_FLOW.md                 # Sổ soi biến (Debugger Watch): shape, dtype, giá trị thật từng hàm
+│   ├── MONTE_CARLO_REPORT.md               # Báo cáo ngắn gọn bộ thí nghiệm Monte Carlo Control (E1..E5)
 │   └── FINAL_REPORT.md                     # Báo cáo tổng hợp cuối cùng của Lab 2
 │
 ├── outputs/                                # Kết quả sinh ra theo từng cấu hình YAML (model + biểu đồ)
@@ -41,7 +42,7 @@ labs/lab2/
 ├── experiments/                            # Dự phòng cho các thí nghiệm mở rộng (vd quét eps_decay ở Phase 2)
 │
 └── scripts/                                # Mã nguồn tách 2 tầng: Tầng ML Pipeline + Tầng Phase
-    ├── config.py                           # [Tầng 1 - Config]        Đọc YAML, tạo env, lấy đường dẫn output/model
+    ├── config.py                           # [Tầng 1 - Config]        Đọc YAML, tạo env, nối RNG từ `root/src/config.py`
     ├── model.py                            # [Tầng 1 - Model]         Class QTable (trọng số Q + save/load .npy)
     ├── algorithm.py                        # [Tầng 1 - Algorithm]     Lõi epsilon_greedy, q_learning (sau thêm sarsa)
     ├── train.py                            # [Tầng 1 - Train]         run_train() + CLI train độc lập
@@ -51,8 +52,10 @@ labs/lab2/
     ├── phase1.py                           # [Tầng 2 - Phase 1]       Gom đúng luồng Bài 1 + in log tóm tắt nhanh
     ├── main.py                             # [Tầng 2 - Orchestrator]  Điểm chạy trung tâm chọn --phase 1|2|3|all
     ├── fronze_lake.py                      # [Ngoại lệ - Demo]        Script demo 1 ván Pygame ban đầu (giữ nguyên)
-    └── use_case/                           # [Demo trực quan]         Các kịch bản render + HUD minh họa cho báo cáo
-        └── render_random_hud.py            # Render FrozenLake (Random Policy) kèm bảng HUD state/action/slip/reward
+    └── use_case/                           # [Demo & Thí nghiệm phụ]  Các kịch bản render HUD & thử nghiệm thuật toán
+        ├── render_random_hud.py            # Render FrozenLake (Random Policy) kèm bảng HUD state/action/slip/reward
+        ├── MONTE_SCRATH.py                 # Bản scratch tự tập viết Monte Carlo Control
+        └── monte_carlo_experiments.py      # Full pipeline thử nghiệm 5 cấu hình Monte Carlo Control (Train/Eval/Plot)
 ```
 
 ---

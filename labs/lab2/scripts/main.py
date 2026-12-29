@@ -4,7 +4,7 @@ from config import DEFAULT_CONFIG_PATH
 from phase1 import run_phase1
 
 
-def run_phase2():
+def run_phase2() -> None:
     """Khung chờ cho **Phase 2 (Bài 2 — SARSA & So sánh Q-learning vs SARSA)**.
 
     :return: ``None`` (chưa triển khai).
@@ -16,7 +16,7 @@ def run_phase2():
     print("============================================================")
 
 
-def run_phase3():
+def run_phase3() -> None:
     """Khung chờ cho **Phase 3 (Phần C — 5 câu phân tích & Báo cáo tổng hợp)**.
 
     :return: ``None`` (chưa triển khai).
@@ -28,7 +28,7 @@ def run_phase3():
     print("============================================================")
 
 
-def parse_args():
+def parse_args() -> argparse.Namespace:
     """Đọc tham số dòng lệnh cho điểm chạy trung tâm Lab 2 (``main.py``).
 
     :return: Đối tượng ``Namespace`` gồm ``phase``, ``config``, ``no_plot`` và ``verbose``.
@@ -47,7 +47,7 @@ def parse_args():
     return parser.parse_args()
 
 
-def main():
+def main() -> None:
     """Điều phối chạy Lab 2 theo ``--phase`` đã chọn.
 
     :return: Không trả về giá trị.

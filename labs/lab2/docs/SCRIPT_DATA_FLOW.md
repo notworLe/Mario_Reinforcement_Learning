@@ -79,18 +79,24 @@ output        = {"dir": "outputs/frozenlake_4x4_slippery", "ma_window": 500}
 
 ## 1. `config.py` — Cấu Hình YAML, Env Online & Đường Dẫn Output
 
-### Hằng số cấp module — [config.py:6](../scripts/config.py#L6)
-- **Used by:** `train.py:5`, `eval.py:6`, `inference.py:4`, `visualization.py:9`
+### Hằng số & RNG dùng chung — [src/config.py:3](../../../src/config.py#L3), [config.py:13](../scripts/config.py#L13)
+- **Used by:** `algorithm.py:6`, `eval.py:8`, `train.py:5`, `inference.py:4`, `visualization.py:9`, `render_random_hud.py:16`
 
 ```python
-VARS:
-  LAB2_ROOT           = Path("D:/.../labs/lab2")
-  DEFAULT_CONFIG_PATH = Path("D:/.../labs/lab2/configs/frozenlake_4x4_slippery.yaml")
-  ACTION_ARROWS       = {0: "L", 1: "D", 2: "R", 3: "U"}   # dict[int, str]
+# root/src/config.py (dùng chung toàn repo — không cần truyền rng qua tham số hàm)
+DEFAULT_SEED = 248                                        # int
+RNG          = np.random.default_rng(248)                 # Generator toàn cục
+get_rng()    -> np.random.Generator                       # luôn lấy RNG hiện tại
+set_seed(s)  -> np.random.Generator                       # đặt lại seed cho RNG toàn cục
+
+# labs/lab2/scripts/config.py (tự thêm REPO_ROOT vào sys.path và re-export DEFAULT_SEED, get_rng, set_seed)
+LAB2_ROOT           = Path("D:/.../labs/lab2")
+DEFAULT_CONFIG_PATH = Path("D:/.../labs/lab2/configs/frozenlake_4x4_slippery.yaml")
+ACTION_ARROWS       = {0: "L", 1: "D", 2: "R", 3: "U"}   # dict[int, str]
 ```
 
-### `load_config(config_path=None)` — [config.py:11](../scripts/config.py#L11)
-- **Used by:** `phase1.py:22`, `train.py:118`, `eval.py:175`, `inference.py:120`
+### `load_config(config_path=None)` — [config.py:18](../scripts/config.py#L18)
+- **Used by:** `phase1.py:22`, `train.py:118`, `eval.py:176`, `inference.py:120`
 
 ```python
 IN:  config_path = None                                     # mặc định dùng DEFAULT_CONFIG_PATH
@@ -108,8 +114,8 @@ OUT (dict):
   }
 ```
 
-### `make_env(cfg, render_mode=None)` — [config.py:26](../scripts/config.py#L26)
-- **Used by:** `train.py:25`, `eval.py:87`, `inference.py:78`
+### `make_env(cfg, render_mode=None)` — [config.py:33](../scripts/config.py#L33)
+- **Used by:** `train.py:25`, `eval.py:88`, `inference.py:78`
 
 ```python
 IN:   cfg = dict,  render_mode = None | "human"
@@ -118,8 +124,8 @@ OUT:  TimeLimit<OrderEnforcing<PassiveEnvChecker<FrozenLakeEnv<FrozenLake-v1>>>>
       # env.spec.max_episode_steps = 100 (4x4)       | env.unwrapped.desc = shape (4, 4), |S1
 ```
 
-### `get_output_dir(cfg)` & `get_model_path(cfg)` — [config.py:43](../scripts/config.py#L43), [config.py:57](../scripts/config.py#L57)
-- **Used by:** `train.py:51`, `train.py:69`, `eval.py:109`, `eval.py:134`, `inference.py:70`
+### `get_output_dir(cfg)` & `get_model_path(cfg)` — [config.py:50](../scripts/config.py#L50), [config.py:64](../scripts/config.py#L64)
+- **Used by:** `train.py:51`, `train.py:69`, `eval.py:110`, `eval.py:135`, `inference.py:70`
 
 ```python
 get_output_dir(cfg) -> Path("D:/.../labs/lab2/outputs/frozenlake_4x4_slippery")
@@ -131,7 +137,7 @@ get_model_path(cfg) -> Path("D:/.../labs/lab2/outputs/frozenlake_4x4_slippery/q_
 ## 2. `model.py` — `QTable` (Trọng Số & Lưu/Nạp `.npy`)
 
 ### `QTable` — [model.py:6](../scripts/model.py#L6)
-- **Used by:** `algorithm.py:63`, `train.py:51`, `eval.py:114`, `inference.py:75`, `visualization.py:30`
+- **Used by:** `algorithm.py:82`, `train.py:51`, `eval.py:115`, `inference.py:75`, `visualization.py:30`
 
 ```python
 # __init__(p_intStateCount=16, p_intActionCount=4)  [model.py:17]
@@ -159,19 +165,33 @@ QTable.load(".../q_table.npy")   -> nạp lại đối tượng QTable y hệt �
 
 ## 3. `algorithm.py` — Lõi Thuật Toán (`epsilon_greedy`, `q_learning`)
 
-### `epsilon_greedy(Q, state, epsilon, rng)` — [algorithm.py:6](../scripts/algorithm.py#L6)
-- **Used by:** `algorithm.py:79`
+### `epsilon_greedy(Q, state, epsilon)` — [algorithm.py:8](../scripts/algorithm.py#L8)
+- **Used by:** `algorithm.py:98`
 
 ```python
-IN:   Q = (16, 4) float64,  state = 0,  epsilon = 1.0,  rng = Generator(seed=248)
-VARS:
-  # Nhánh Exploration (rng.random() < epsilon):   OUT -> int(rng.integers(4))  (vd ep1 step1 -> 3: U)
-  # Nhánh Exploitation (rng.random() >= epsilon): q_values = Q[state] (4,)
-  #   best_actions = np.flatnonzero(q_values == np.max(q_values))  -> phá hòa ngẫu nhiên nếu hòa max
-OUT:  int ∈ {0, 1, 2, 3}
+IN (3 đầu vào — `rng` tự động lấy qua `get_rng()` từ `root/src/config.py`):
+  Q       = q_table hoặc q_table.Q              # QTable | ndarray (16, 4), float64 (truyền cả 2 kiểu đều chạy được)
+  state   = 14                                  # int ∈ 0..15 lấy từ env.reset() / env.step()
+  epsilon = 0.0 .. 1.0                          # float: tỉ lệ đi bừa (1.0 = random hết, 0.0 = greedy hết)
+
+VARS & OUT (1 số nguyên action ∈ {0: L, 1: D, 2: R, 3: U} để truyền vào env.step(action)):
+  rng = get_rng()                               # lấy bộ sinh số ngẫu nhiên dùng chung ở root/src/config.py
+
+  # Case 1 — Khám phá (rng.random() < epsilon, vd đầu train epsilon=1.0):
+  OUT -> int(rng.integers(4))                   # vd ep=1, step=1 -> 3 (Up)
+
+  # Case 2 — Khai thác lúc Q còn toàn 0.0 (vd state=0, Q[0] = [0., 0., 0., 0.]):
+  q_values     = array([0., 0., 0., 0.])        # shape (4,), float64
+  best_actions = array([0, 1, 2, 3])            # cả 4 cột hòa max -> bốc ngẫu nhiên 1 trong 4 (tránh thiên vị 0)
+  OUT -> int(rng.choice(best_actions))          # vd -> 2 (Right)
+
+  # Case 3 — Khai thác sau khi đã học (vd state=14, Q[14] = [0.7168, 0.9297, 0.7735, 0.7416]):
+  q_values     = array([0.7168, 0.9297, 0.7735, 0.7416])
+  best_actions = array([1])                     # chỉ cột 1 (Down) đạt max 0.9297
+  OUT -> 1                                      # int (Down)
 ```
 
-### `q_learning(env, ...)` — [algorithm.py:28](../scripts/algorithm.py#L28)
+### `q_learning(env, ...)` — [algorithm.py:47](../scripts/algorithm.py#L47)
 - **Used by:** `train.py:37`
 
 ```python
@@ -225,8 +245,8 @@ run_train(cfg, save_plots=True, verbose=True) -> dict
 
 ## 5. `eval.py` — Giai Đoạn Đánh Giá (`evaluate_policy`)
 
-### `evaluate_policy(...)` & `run_eval(...)` — [eval.py:11](../scripts/eval.py#L11), [eval.py:67](../scripts/eval.py#L67)
-- **Used by:** `phase1.py:41`, `eval.py:91`, `eval.py:117`, `eval.py:118`, `eval.py:176`
+### `evaluate_policy(...)` & `run_eval(...)` — [eval.py:12](../scripts/eval.py#L12), [eval.py:68](../scripts/eval.py#L68)
+- **Used by:** `phase1.py:41`, `eval.py:92`, `eval.py:118`, `eval.py:119`, `eval.py:177`
 - **Chạy thử:**
   - Chấm model vs Random: `python labs/lab2/scripts/eval.py`
   - Chỉ đo Random Baseline (`seed=248`): `python labs/lab2/scripts/eval.py --random-only`

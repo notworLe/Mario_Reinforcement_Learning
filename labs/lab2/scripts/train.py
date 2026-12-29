@@ -1,12 +1,13 @@
 import argparse
 import time
+from typing import Any
 
 from algorithm import q_learning
 from config import DEFAULT_CONFIG_PATH, get_model_path, get_output_dir, load_config, make_env
 from visualization import plot_learning_curve, plot_q_policy_heatmap, print_policy_grid, print_q_table
 
 
-def run_train(cfg, save_plots=True, verbose=True):
+def run_train(cfg: dict[str, Any], save_plots: bool = True, verbose: bool = True) -> dict[str, Any]:
     """Thực thi giai đoạn huấn luyện Q-learning: train, lưu ``q_table.npy`` và vẽ biểu đồ học.
 
     :param cfg: Từ điển cấu hình đọc từ ``load_config()``.
@@ -96,7 +97,7 @@ def run_train(cfg, save_plots=True, verbose=True):
         env.close()                                               # -> đóng môi trường
 
 
-def parse_args():
+def parse_args() -> argparse.Namespace:
     """Đọc tham số dòng lệnh cho giai đoạn huấn luyện (``train.py``).
 
     :return: Đối tượng ``Namespace`` gồm ``config`` (đường dẫn file YAML) và ``no_plot`` (``bool``).
@@ -108,7 +109,7 @@ def parse_args():
     return parser.parse_args()
 
 
-def main():
+def main() -> None:
     """Entrypoint CLI cho ``train.py``: nạp YAML và gọi ``run_train()``.
 
     :return: Không trả về giá trị.

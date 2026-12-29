@@ -2,6 +2,7 @@ import argparse
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 import gymnasium as gym
 import numpy as np
@@ -13,6 +14,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from config import DEFAULT_CONFIG_PATH, load_config, make_env
+from src.config import get_rng, set_seed
 
 ACTION_NAMES = {0: "LEFT", 1: "DOWN", 2: "RIGHT", 3: "UP"}        # -> dict[int, str] tên hướng hành động
 TILE_NAMES = {"S": "Start", "F": "Frozen", "H": "Hole", "G": "Goal"}  # -> dict[str, str] ý nghĩa ký hiệu ô
@@ -23,7 +25,7 @@ WINDOW_WIDTH = BOARD_SIZE + HUD_WIDTH                             # -> int (= 87
 WINDOW_HEIGHT = BOARD_SIZE                                        # -> int (= 512 px)
 
 
-def classify_movement(prev_state, next_state, action, ncols):
+def classify_movement(prev_state: int, next_state: int, action: int, ncols: int) -> tuple[str, bool]:
     """So sánh hướng hành động đã chọn với bước di chuyển thực tế (nhận diện trượt băng).
 
     :param prev_state: Trạng thái trước khi thực hiện hành động ``s``.
@@ -51,7 +53,13 @@ def classify_movement(prev_state, next_state, action, ncols):
     return f"TRUOT! (thuc te: {actual_dir})", True
 
 
-def draw_board_with_overlay(screen, frame, desc, current_state, font_cell):
+def draw_board_with_overlay(
+    screen: pygame.Surface,
+    frame: np.ndarray,
+    desc: np.ndarray,
+    current_state: int,
+    font_cell: pygame.font.Font,
+) -> None:
     """Vẽ khung hình FrozenLake phóng to kèm số thứ tự ô ``0..15`` và viền ô hiện tại.
 
     :param screen: Bề mặt cửa sổ Pygame chính.
@@ -93,7 +101,7 @@ def draw_board_with_overlay(screen, frame, desc, current_state, font_cell):
                 pygame.draw.rect(screen, (255, 215, 0), (x0 + 2, y0 + 2, cell_w - 4, cell_h - 4), 4)
 
 
-def draw_hud(screen, hud_state, fonts):
+def draw_hud(screen: pygame.Surface, hud_state: dict[str, Any], fonts: dict[str, pygame.font.Font]) -> None:
     """Vẽ bảng thông tin HUD bên phải hiển thị state, action, reward, slip và phím điều khiển.
 
     :param screen: Bề mặt cửa sổ Pygame chính.
@@ -221,7 +229,7 @@ def draw_hud(screen, hud_state, fonts):
     screen.blit(fonts["small"].render("R: Reset | UP/DOWN: FPS | ESC: Thoat", True, (150, 160, 180)), (pad, y_footer + 20))
 
 
-def parse_args():
+def parse_args() -> argparse.Namespace:
     """Đọc tham số dòng lệnh cho demo HUD Random Policy trên FrozenLake.
 
     :return: Đối tượng ``Namespace`` gồm ``config``, ``fps``, ``seed``, ``episodes`` và ``save_snapshot``.
@@ -236,7 +244,7 @@ def parse_args():
     return parser.parse_args()
 
 
-def main():
+def main() -> None:
     """Mở cửa sổ Pygame hiển thị FrozenLake + HUD thời gian thực cho Random Policy.
 
     Dùng ``render_mode="rgb_array"`` để lấy khung hình rồi vẽ trực tiếp lên cửa sổ Pygame
@@ -255,7 +263,7 @@ def main():
     nrows, ncols = desc.shape                                     # -> (4, 4)
     max_steps = env.spec.max_episode_steps                        # -> int (= 100 cho 4x4)
 
-    rng = np.random.default_rng(args.seed)                        # -> Generator chọn action ngẫu nhiên
+    set_seed(args.seed)                                           # -> đặt RNG dùng chung ở root/src/config.py
     episode = 1
     wins, holes, truncs = 0, 0, 0
 
@@ -353,7 +361,7 @@ def main():
             if (due_for_step or (step_once and end_hold_until == 0.0)) and running:
                 last_step_time = now
                 prev_s = hud["state"]
-                action = int(rng.integers(env.action_space.n))    # -> int ngẫu nhiên đều ∈ {0, 1, 2, 3}
+                action = int(get_rng().integers(env.action_space.n))  # -> int ngẫu nhiên ∈ {0, 1, 2, 3} (RNG từ root/src/config.py)
                 next_s, reward, terminated, truncated, info = env.step(action)
                 next_s = int(next_s)
 

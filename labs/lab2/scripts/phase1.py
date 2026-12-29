@@ -1,10 +1,17 @@
+from pathlib import Path
+from typing import Any
+
 from config import DEFAULT_CONFIG_PATH, load_config
 from eval import run_eval
 from inference import run_inference
 from train import run_train
 
 
-def run_phase1(config_path=None, save_plots=True, verbose=False):
+def run_phase1(
+    config_path: str | Path | None = None,
+    save_plots: bool = True,
+    verbose: bool = False,
+) -> dict[str, Any]:
     """Chạy trọn gói **Phase 1 (Bài 1 — Q-learning trên FrozenLake)** và in log tóm tắt nhanh.
 
     Luồng thực thi: ``load_config`` -> ``run_train`` (lưu ``q_table.npy`` + 2 ảnh train)

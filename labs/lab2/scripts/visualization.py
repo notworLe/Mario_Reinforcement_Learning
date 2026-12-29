@@ -1,5 +1,7 @@
 from pathlib import Path
+from typing import Any
 
+import gymnasium as gym
 import matplotlib
 
 matplotlib.use("Agg")                                             # -> backend vẽ ra file ảnh (không mở cửa sổ GUI)
@@ -7,11 +9,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from config import ACTION_ARROWS
+from model import QTable
 
 ARROW_SYMBOLS = {0: "←", 1: "↓", 2: "→", 3: "↑"}                  # -> dict[int, str] mũi tên vẽ trên heatmap
 
 
-def print_q_table(env, q_table):
+def print_q_table(env: gym.Env, q_table: QTable) -> None:
     """In bảng ``Q(s, a)`` đầy đủ kèm ký hiệu ô và hành động tốt nhất ra console.
 
     :param env: Môi trường FrozenLake (dùng ``env.unwrapped.desc`` để biết loại ô ``S/F/H/G``).
@@ -32,7 +35,7 @@ def print_q_table(env, q_table):
         print(f"{s:>5} | {tile:^3} | {q0:8.4f} | {q1:8.4f} | {q2:8.4f} | {q3:8.4f} | {best:^5}")
 
 
-def print_policy_grid(env, q_table):
+def print_policy_grid(env: gym.Env, q_table: QTable) -> None:
     """In chính sách tối ưu ``pi*(s)`` dạng lưới 2D (``L/D/R/U``) ra console.
 
     :param env: Môi trường FrozenLake (dùng ``env.unwrapped.desc`` để lấy kích thước lưới).
@@ -57,7 +60,7 @@ def print_policy_grid(env, q_table):
         print(" | ".join(cells))                                  # -> in 1 hàng lưới 4 ô
 
 
-def moving_average(values, window):
+def moving_average(values: np.ndarray, window: int) -> np.ndarray:
     """Tính trung bình trượt (moving average) để làm mượt đường cong học.
 
     :param values: Chuỗi giá trị 1D theo từng episode (vd mảng reward ``0.0/1.0``).
@@ -71,7 +74,14 @@ def moving_average(values, window):
     return np.convolve(values, kernel, mode="valid")              # -> ndarray trung bình trượt theo cửa sổ `window`
 
 
-def plot_learning_curve(episode_rewards, history, out_path, window=500, eps_start=1.0, title_suffix=""):
+def plot_learning_curve(
+    episode_rewards: np.ndarray,
+    history: list[dict[str, int | float]],
+    out_path: str | Path,
+    window: int = 500,
+    eps_start: float = 1.0,
+    title_suffix: str = "",
+) -> Path:
     """Vẽ 2 biểu đồ tiến trình học: Learning Curve (Win rate % + Epsilon) và Hội tụ Q (``max|dQ|`` + Avg steps).
 
     :param episode_rewards: Mảng reward từng episode shape ``(n_episodes,)``, kiểu ``float64``.
@@ -144,7 +154,12 @@ def plot_learning_curve(episode_rewards, history, out_path, window=500, eps_star
     return out_path                                               # -> Path file ảnh đã lưu
 
 
-def plot_q_policy_heatmap(env, q_table, out_path, title_suffix=""):
+def plot_q_policy_heatmap(
+    env: gym.Env,
+    q_table: QTable,
+    out_path: str | Path,
+    title_suffix: str = "",
+) -> Path:
     """Vẽ heatmap 2D của ``V(s) = max_a Q(s, a)`` kèm nhãn ô (``S/F/H/G``) và mũi tên chính sách ``pi*(s)``.
 
     :param env: Môi trường FrozenLake đã khởi tạo (cần ``env.unwrapped.desc``).
@@ -200,7 +215,12 @@ def plot_q_policy_heatmap(env, q_table, out_path, title_suffix=""):
     return out_path                                               # -> Path file ảnh đã lưu
 
 
-def plot_eval_comparison(random_eval, greedy_eval, out_path, title_suffix=""):
+def plot_eval_comparison(
+    random_eval: dict[str, int | float],
+    greedy_eval: dict[str, int | float],
+    out_path: str | Path,
+    title_suffix: str = "",
+) -> Path:
     """Vẽ biểu đồ cột đôi so sánh tỉ lệ Thắng / Rơi lỗ / Hết bước giữa Random và Q-learning (Greedy).
 
     :param random_eval: Kết quả đánh giá của Random Agent từ ``evaluate_policy(env, q_table=None)``.
